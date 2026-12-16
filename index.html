@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>onpointE Registration | onpointenglish Online Registration</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #dc2626;
+      --primary-dark: #b91c1c;
+      --accent: #facc15;
+      --whatsapp: #16a34a;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 240px, #f8fafc 240px);
+      color: var(--text);
+      font-family: "Noto Sans Sinhala", Arial, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    header {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 18px 16px 14px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-img {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      background: var(--accent);
+    }
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .brand-title span { color: var(--accent); }
+    .brand-sub {
+      font-size: 0.85rem;
+      color: #e2e8f0;
+    }
+    .admin-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .admin-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 14px 48px;
+    }
+    .reg-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+      border: 1px solid var(--border);
+    }
+    .reg-top {
+      background: #fef9c3;
+      border-left: 5px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+    .reg-top h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #111827;
+    }
+    .reg-top p {
+      font-size: 0.9rem;
+      color: #374151;
+      margin-top: 2px;
+    }
+    .field { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: #111827;
+    }
+    label .en {
+      font-weight: 600;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    input, select {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 1rem;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: var(--whatsapp);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .btn-submit:hover { background: #15803d; }
+
+    .btn-wa-direct {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 13px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin-top: 12px;
+    }
+    .btn-wa-direct:hover { background: var(--primary-dark); }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .section-box {
+      margin-top: 24px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .media-grid img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .admin-panel {
+      display: none;
+      margin-top: 22px;
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 18px;
+      border: 2px solid var(--accent);
+    }
+    .admin-panel h3 {
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      background: #1e293b;
+    }
+    th, td {
+      padding: 8px 10px;
+      border: 1px solid #334155;
+      text-align: left;
+    }
+    th { background: #020617; color: var(--accent); }
+    .close-admin {
+      margin-top: 12px;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      background: #ef4444;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="poster%201.JPG" alt="onpointE Registration Logo" class="logo-img" />
+      <div>
+        <div class="brand-title">onpointE <span>Registration</span></div>
+        <div class="brand-sub">onpointenglish Online Registration • සිංහල / English</div>
+      </div>
+    </div>
+    <button type="button" class="admin-btn" onclick="openAdmin()">Admin (0813)</button>
+  </header>
+
+  <main class="container">
+    <section class="reg-card">
+      <div class="reg-top">
+        <h1>onpointE Registration <span style="font-size:0.9rem; font-weight:600;">— ඉක්මන් ලියාපදිංචිය</span></h1>
+        <p>විස්තර පුරවා Submit කළ විට ඔබේ විස්තර WhatsApp හරහා 071 171 6943 වෙත යැවේ.</p>
+      </div>
+
+      <form id="regForm" onsubmit="submitToWhatsApp(event)">
+        <div class="field">
+          <label for="studentName">ළමයාගේ නම <span class="en">(Student Name)</span></label>
+          <input id="studentName" type="text" required placeholder="සම්පූර්ණ නම ලියන්න / Enter full name" />
+        </div>
+
+        <div class="field">
+          <label for="province">පළාත <span class="en">(Province)</span></label>
+          <select id="province" required>
+            <option value="">පළාත තෝරන්න / Select Province</option>
+            <option value="Western (බස්නාහිර)">Western (බස්නාහිර)</option>
+            <option value="Central (මධ්‍යම)">Central (මධ්‍යම)</option>
+            <option value="Southern (දකුණු)">Southern (දකුණු)</option>
+            <option value="North Western (වයඹ)">North Western (වයඹ)</option>
+            <option value="Sabaragamuwa (සබරගමුව)">Sabaragamuwa (සබරගමුව)</option>
+            <option value="North Central (උතුරු මැද)">North Central (උතුරු මැද)</option>
+            <option value="Uva (ඌව)">Uva (ඌව)</option>
+            <option value="Northern (උතුරු)">Northern (උතුරු)</option>
+            <option value="Eastern (නැගෙනහිර)">Eastern (නැගෙනහිර)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="grade">ශ්‍රේණිය <span class="en">(Grade)</span></label>
+          <select id="grade" required>
+            <option value="">ශ්‍රේණිය තෝරන්න / Select Grade</option>
+            <option value="Grade 1">Grade 1 (1 ශ්‍රේණිය)</option>
+            <option value="Grade 2">Grade 2 (2 ශ්‍රේණිය)</option>
+            <option value="Grade 3">Grade 3 (3 ශ්‍රේණිය)</option>
+            <option value="Grade 4">Grade 4 (4 ශ්‍රේණිය)</option>
+            <option value="Grade 5 Scholarship">Grade 5 Scholarship (5 ශිෂ්‍යත්වය)</option>
+            <option value="Grade 6">Grade 6 (6 ශ්‍රේණිය)</option>
+            <option value="Grade 7">Grade 7 (7 ශ්‍රේණිය)</option>
+            <option value="Grade 8">Grade 8 (8 ශ්‍රේණිය)</option>
+            <option value="Grade 9">Grade 9 (9 ශ්‍රේණිය)</option>
+            <option value="Grade 10">Grade 10 (10 ශ්‍රේණිය)</option>
+            <option value="Grade 11 O/L">Grade 11 O/L (11 / සා.පෙළ)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="whatsapp">වට්ස් ඇප් අංකය <span class="en">(WhatsApp Number)</span></label>
+          <input id="whatsapp" type="tel" required placeholder="07X XXX XXXX" />
+        </div>
+
+        <button type="submit" class="btn-submit">Submit to WhatsApp • වට්ස් ඇප් වෙත යවන්න</button>
+      </form>
+
+      <div id="statusBox" class="status-msg"></div>
+
+      <a
+        class="btn-wa-direct"
+        href="https://wa.me/94711716943?text=onpointE%20Registration%20-%20%E0%B6%B8%E0%B6%B7%E0%B6%A7%20%E0%B7%80%E0%B7%92%E0%B7%83%E0%B7%8A%E0%B6%AD%E0%B6%BB%20%E0%B6%AF%E0%B7%90%E0%B6%B1%E0%B7%9A%20%E0%B6%9C%E0%B6%B1%E0%B7%8A%E0%B6%B1%20%E0%B6%85%E0%B7%80%E0%B7%81%E0%B7%8A%E0%B6%BA%E0%B6%BA."
+        target="_blank"
+        rel="noopener"
+      >
+        Contact WhatsApp Direct (071 171 6943)
+      </a>
+    </section>
+
+    <section id="adminPanel" class="admin-panel">
+      <h3>Private Admin View — Registered Students (PIN: 0813)</h3>
+      <p style="font-size:0.85rem; color:#cbd5e1;">මෙම ලැයිස්තුව ඔබට පමණක් පෙනේ.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Province</th>
+              <th>Grade</th>
+              <th>WhatsApp</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+      <button type="button" class="close-admin" onclick="closeAdmin()">Hide Admin List</button>
+    </section>
+
+    <section class="section-box">
+      <div class="section-title">Posters & Class Gallery / පෝස්ටර් සහ පන්ති පින්තූර</div>
+      <div class="media-grid">
+        <img src="online-poster.PNG" alt="onpointenglish Online Poster" />
+        <img src="poster%201.JPG" alt="Poster 1" />
+        <img src="class%201.JPG" alt="Class Photo 1" />
+        <img src="class%202.JPG" alt="Class Photo 2" />
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ADMIN_CODE = "0813";
+    const STORAGE_KEY = "onpointe_registrations_v1";
+
+    function getRecords() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveRecord(record) {
+      const list = getRecords();
+      list.unshift(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function submitToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById("studentName").value.trim();
+      const province = document.getElementById("province").value;
+      const grade = document.getElementById("grade").value;
+      const whatsapp = document.getElementById("whatsapp").value.trim();
+      const time = new Date().toLocaleString();
+
+      saveRecord({ name, province, grade, whatsapp, time });
+
+      const message =
+        `*onpointE Registration*%0A` +
+        `නම (Name): ${encodeURIComponent(name)}%0A` +
+        `පළාත (Province): ${encodeURIComponent(province)}%0A` +
+        `ශ්‍රේණිය (Grade): ${encodeURIComponent(grade)}%0A` +
+        `WhatsApp: ${encodeURIComponent(whatsapp)}`;
+
+      const statusBox = document.getElementById("statusBox");
+      statusBox.style.display = "block";
+      statusBox.textContent = "WhatsApp message එක සූදානම්! WhatsApp open වී ඇත — Send ඔබන්න.";
+
+      window.open(`https://wa.me/94711716943?text=${message}`, "_blank");
+      document.getElementById("regForm").reset();
+    }
+
+    function openAdmin() {
+      const pin = prompt("Enter Admin Code:");
+      if (pin === ADMIN_CODE) {
+        renderAdminTable();
+        document.getElementById("adminPanel").style.display = "block";
+        document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+      } else if (pin !== null) {
+        alert("Invalid code.");
+      }
+    }
+
+    function closeAdmin() {
+      document.getElementById("adminPanel").style.display = "none";
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById("adminTableBody");
+      const list = getRecords();
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6">No registrations recorded yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list
+        .map(
+          (r, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${escapeHtml(r.name)}</td>
+            <td>${escapeHtml(r.province)}</td>
+            <td>${escapeHtml(r.grade)}</td>
+            <td>${escapeHtml(r.whatsapp)}</td>
+            <td>${escapeHtml(r.time)}</td>
+          </tr>`
+        )
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
